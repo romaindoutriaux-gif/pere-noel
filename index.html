@@ -246,7 +246,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     </div>
   </div>
 
-  <footer><span id="upd"></span><span>Actualisé automatiquement toutes les heures.</span><span>À la différence des budgets marketing en 2027, le caleçon reste.</span></footer>
+  <footer><span id="upd"></span><span>Actualisé en quasi direct, toutes les 5 min.</span><span>À la différence des budgets marketing en 2027, le caleçon reste.</span></footer>
 </div>
 
 <script id="rsvp" type="application/json">{"yes":["Gaëlle","Eugène","Peggy","Flora","Selma","Sophie"],"maybe":["Yannig","Alexis"],"no":[],"pending":["Guillaume","Adrien","Charlotte","Roy","Julie","Geoffrey","Ségolène","Timothée"],"updated":"2026-12-02T11:15:00+01:00"}</script>
@@ -323,12 +323,15 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   }
   let s0 = {yes: [], maybe: [], no: [], pending: []};
   try { s0 = JSON.parse(document.getElementById('rsvp').textContent); } catch (e) {}
-  const refresh = () => fetch('data.json?t=' + Date.now(), {cache: 'no-store'})
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  // Lecture directe dans le dépôt GitHub (sans le cache de GitHub Pages), repli sur la copie du site.
+  const LIVE = 'https://api.github.com/repos/romaindoutriaux-gif/pere-noel/contents/data.json?ref=main';
+  const getJSON = (u, o) => fetch(u, o).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  const refresh = () => getJSON(LIVE + '&t=' + Date.now(), {cache: 'no-store', headers: {Accept: 'application/vnd.github.raw+json'}})
+    .catch(() => getJSON('data.json?t=' + Date.now(), {cache: 'no-store'}))
     .then(apply)
     .catch(() => { if (shown === null) apply(s0); });
   refresh();
-  setInterval(refresh, 60000);
+  setInterval(refresh, 75000);
 
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const snow = $('snow');
