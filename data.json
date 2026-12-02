@@ -2,25 +2,25 @@
   "yes": [
     "Gaëlle",
     "Eugène",
+    "Roy",
     "Peggy",
     "Flora",
     "Selma",
+    "Alexis",
     "Sophie"
   ],
   "maybe": [
-    "Yannig",
-    "Alexis"
+    "Yannig"
   ],
   "no": [],
   "pending": [
+    "Timothée",
     "Guillaume",
     "Adrien",
     "Charlotte",
-    "Roy",
     "Julie",
     "Geoffrey",
-    "Ségolène",
-    "Timothée"
+    "Ségolène"
   ],
-  "updated": "2026-12-02T11:15:00+01:00"
+  "updated": "2026-12-02T15:12:43+01:00"
 }
