@@ -17,6 +17,7 @@ END = datetime(2026, 12, 15, 21, 0, tzinfo=ZoneInfo("Europe/Paris"))
 EXCLUDED = {"f14258decc4de1b4", "b6f99f1889ae442c"}  # Romain (perso et pro)
 # Prénoms connus, indexés par empreinte SHA-256 de l'e-mail (aucune adresse dans le dépôt).
 KNOWN = {
+    "e5624e5ecf02b660": "Marie",
     "605590f3049377ef": "Guillaume",
     "0ac7369cbe90fe7b": "Gaëlle",
     "1f61563fa9998ac7": "Guillaume",
