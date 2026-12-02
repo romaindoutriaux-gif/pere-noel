@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Père Noël se découvre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: blague de bureau entre amis, chaleureuse, un peu coquine mais jamais vulgaire
+   IDEA: une vitrine de Noël où le Père Noël se déshabille au rythme des RSVP
+   PICTURE: grand Père Noël illustré en SVG, chaque vêtement est un calque qui s'envole
+   COLOUR and TYPE: vert sapin profond, rouge Père Noël, or ; Fredoka + Nunito
+   LAYOUT: Père Noël à gauche (grand), compteur + vêtements à droite ; empilé sous 760px */
+:root{--bg:#0f3b2e;--bg2:#0a2b21;--ink:#fff7ec;--muted:#bcd5c6;--red:#e0262f;--red2:#b81c2a;--gold:#f2c14e;--skin:#f6c9a8;--skin2:#e7ad89;--green:#1f7a4f;--line:rgba(255,247,236,.16)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg2)}
+body{margin:0;background:radial-gradient(120% 90% at 30% 0%,#15523f 0%,var(--bg) 40%,var(--bg2) 100%);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 40px;position:relative;z-index:1}
+header h1{font:700 clamp(32px,5.4vw,52px)/1.05 Fredoka,sans-serif;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--muted);font-size:17px}
+header p b{color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(18px,3vw,32px)}
+.stage{position:relative;aspect-ratio:320/450;max-height:78vh;margin-inline:auto;width:100%}
+.stage svg{width:100%;height:100%;display:block;overflow:visible}
+.g{transition:transform .85s cubic-bezier(.45,-.35,.35,1.35),opacity .7s ease;transform-box:fill-box;transform-origin:center}
+.rv{opacity:0;transform:scale(.3) rotate(-20deg);transition:transform .9s cubic-bezier(.3,1.6,.5,1) .35s,opacity .5s .35s;transform-box:fill-box;transform-origin:center}
+.rv.on{opacity:1;transform:none}
+.g.off{opacity:0;transform:translate(var(--dx,70px),var(--dy,-70px)) rotate(var(--r,28deg)) scale(.85);pointer-events:none}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.score .n{font:700 clamp(64px,10vw,104px)/1 Fredoka,sans-serif;color:var(--gold)}
+.score .of{font:500 24px/1 Fredoka,sans-serif;color:var(--muted)}
+.score .lbl{flex-basis:100%;color:var(--muted);font-size:15px;margin-top:-4px}
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:14px 0 18px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:99px;transition:width .8s ease}
+.cap{font:500 clamp(20px,2.4vw,24px)/1.3 Fredoka,sans-serif;margin:0 0 6px;text-wrap:balance}
+.next{color:var(--muted);margin:0 0 20px}
+.next b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:start;margin-bottom:22px}
+.stat{background:rgba(255,247,236,.07);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+.stat b{display:block;font:700 28px/1.1 Fredoka,sans-serif}
+.stat span{font-size:13px;color:var(--muted)}
+.stat{display:flex;flex-direction:column;align-items:center}
+.names{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--line);width:100%;font-size:13px;line-height:1.5;color:var(--ink)}
+.names:empty{display:none}
+.stat.yes b{color:#7fe0a8}.stat.bad b{color:#ff8a8f}
+.rules{font-size:14px;color:var(--muted);margin:0 0 14px}
+ol.clothes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+ol.clothes li{display:flex;gap:8px;align-items:center;font-size:15px;padding:3px 0;transition:color .4s}
+ol.clothes li em{font-style:normal;width:22px;height:22px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--muted)}
+ol.clothes li.gone{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red)}
+ol.clothes li.gone em{background:var(--red);border-color:var(--red);color:#fff}
+footer{margin-top:28px;font-size:13px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+.demo{margin-top:18px;padding:14px;border:1px dashed var(--gold);border-radius:14px;display:none}
+.demo.on{display:block}
+.demo p{margin:0 0 10px;font-size:14px;color:var(--gold)}
+.demo .btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 15px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,247,236,.1);color:var(--ink);cursor:pointer}
+button:hover{background:rgba(255,247,236,.18)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.final .n{color:#ff8a8f}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#snow span{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.stage{max-height:62vh;width:auto}}
+@media (max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}ol.clothes{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.g,.meter i{transition:none}#snow{display:none}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <h1>Le Père Noël se découvre</h1>
+    <p><b>TML Xmas Drinks</b> · mardi 15 décembre · 18h–21h</p>
+  </header>
+
+  <div class="grid">
+    <div class="stage">
+      <svg viewBox="0 0 320 450" role="img" aria-label="Le Père Noël, plus ou moins habillé selon les réponses">
+        <defs>
+          <pattern id="hearts" width="26" height="24" patternUnits="userSpaceOnUse">
+            <rect width="26" height="24" fill="#fff"/>
+            <path d="M13 21.5 4.2 12.6A5.4 5.4 0 0 1 13 5.6a5.4 5.4 0 0 1 8.8 7Z" fill="#e0262f"/>
+            <clipPath id="faceclip"><circle cx="13" cy="12.2" r="5.6"/></clipPath>
+            <image href="data:image/jpeg;base64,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" x="7.4" y="6.6" width="11.2" height="11.2" clip-path="url(#faceclip)" preserveAspectRatio="xMidYMid slice"/>
+          </pattern>
+          <pattern id="stripes" width="12" height="12" patternUnits="userSpaceOnUse">
+            <rect width="12" height="12" fill="#fff"/><rect width="12" height="6" fill="#e0262f"/>
+          </pattern>
+        </defs>
+
+        <ellipse cx="160" cy="438" rx="96" ry="8" fill="rgba(0,0,0,.28)"/>
+
+        <!-- Corps (toujours là) -->
+        <g id="body">
+          <rect x="114" y="296" width="38" height="124" rx="18" fill="var(--skin)"/>
+          <rect x="168" y="296" width="38" height="124" rx="18" fill="var(--skin)"/>
+          <ellipse cx="128" cy="424" rx="24" ry="11" fill="var(--skin)"/>
+          <ellipse cx="192" cy="424" rx="24" ry="11" fill="var(--skin)"/>
+          <path d="M110 196Q70 236 74 296" stroke="var(--skin)" stroke-width="26" fill="none" stroke-linecap="round"/>
+          <path d="M210 196Q250 236 246 296" stroke="var(--skin)" stroke-width="26" fill="none" stroke-linecap="round"/>
+          <circle cx="74" cy="302" r="14" fill="var(--skin)"/>
+          <circle cx="246" cy="302" r="14" fill="var(--skin)"/>
+          <rect x="146" y="148" width="28" height="34" fill="var(--skin)"/>
+          <ellipse cx="160" cy="245" rx="82" ry="82" fill="var(--skin)"/>
+          <ellipse cx="185" cy="230" rx="40" ry="50" fill="#fff" opacity=".12"/>
+          <path d="M156 266q4 5 8 0" stroke="var(--skin2)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- Caleçon à cœurs (ne tombe jamais) -->
+        <path d="M84 282Q160 300 236 282L238 332Q210 340 168 338L160 324 152 338Q110 340 82 332Z" fill="url(#hearts)" stroke="#e6dccf" stroke-width="2"/>
+
+        <!-- 12 maillot de corps -->
+        <g class="g" data-i="12" style="--dx:-80px;--dy:-40px;--r:-30deg">
+          <path d="M112 182 132 176Q160 206 188 176L208 182Q244 238 236 292Q160 308 84 292Q76 238 112 182Z" fill="#f4f0e6" stroke="#dcd3c3" stroke-width="2"/>
+        </g>
+        <!-- 11 chaussettes -->
+        <g class="g" data-i="11" style="--dx:0px;--dy:60px;--r:40deg">
+          <rect x="112" y="356" width="42" height="64" rx="16" fill="url(#stripes)"/>
+          <rect x="166" y="356" width="42" height="64" rx="16" fill="url(#stripes)"/>
+          <ellipse cx="128" cy="424" rx="27" ry="13" fill="url(#stripes)"/>
+          <ellipse cx="192" cy="424" rx="27" ry="13" fill="url(#stripes)"/>
+        </g>
+        <!-- 10 pantalon -->
+        <g class="g" data-i="10" style="--dx:90px;--dy:50px;--r:60deg">
+          <rect x="110" y="296" width="46" height="106" rx="14" fill="#c8102e"/>
+          <rect x="164" y="296" width="46" height="106" rx="14" fill="#c8102e"/>
+          <rect x="84" y="270" width="152" height="74" rx="28" fill="#c8102e"/>
+          <path d="M160 300V400" stroke="#9e0c24" stroke-width="3"/>
+        </g>
+        <!-- 9 pull moche -->
+        <g class="g" data-i="9" style="--dx:-90px;--dy:-60px;--r:-35deg">
+          <path d="M110 196Q72 236 74 290" stroke="var(--green)" stroke-width="32" fill="none" stroke-linecap="round"/>
+          <path d="M210 196Q248 236 246 290" stroke="var(--green)" stroke-width="32" fill="none" stroke-linecap="round"/>
+          <path d="M106 178 134 170Q160 190 186 170L214 178Q250 236 240 300Q160 316 80 300Q70 236 106 178Z" fill="var(--green)"/>
+          <polyline points="86,232 98,220 110,232 122,220 134,232 146,220 158,232 170,220 182,232 194,220 206,232 218,220 230,232" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+          <g fill="#f2c14e"><circle cx="104" cy="256" r="4"/><circle cx="132" cy="262" r="4"/><circle cx="160" cy="256" r="4"/><circle cx="188" cy="262" r="4"/><circle cx="216" cy="256" r="4"/></g>
+          <path d="M134 170Q160 192 186 170" stroke="#155a3a" stroke-width="6" fill="none"/>
+        </g>
+        <!-- 8 manteau -->
+        <g class="g" data-i="8" style="--dx:100px;--dy:-70px;--r:32deg">
+          <path d="M110 196Q68 236 72 282" stroke="var(--red)" stroke-width="36" fill="none" stroke-linecap="round"/>
+          <path d="M210 196Q252 236 248 282" stroke="var(--red)" stroke-width="36" fill="none" stroke-linecap="round"/>
+          <path d="M102 174 136 166Q160 180 184 166L218 174Q258 240 248 318Q160 334 72 318Q62 240 102 174Z" fill="var(--red)"/>
+          <path d="M196 180Q236 236 230 312" stroke="var(--red2)" stroke-width="10" fill="none" opacity=".6"/>
+          <rect x="150" y="174" width="20" height="142" rx="6" fill="#fff"/>
+          <rect x="66" y="304" width="188" height="26" rx="13" fill="#fff"/>
+          <ellipse cx="73" cy="286" rx="22" ry="10" fill="#fff"/>
+          <ellipse cx="247" cy="286" rx="22" ry="10" fill="#fff"/>
+        </g>
+        <!-- 7 botte droite -->
+        <g class="g" data-i="7" style="--dx:80px;--dy:20px;--r:70deg">
+          <path d="M164 364H212V410Q220 412 222 422Q224 436 214 436H180Q160 434 164 414Z" fill="#1d1d1f"/>
+          <rect x="160" y="356" width="56" height="15" rx="7" fill="#fff"/>
+        </g>
+        <!-- 6 botte gauche -->
+        <g class="g" data-i="6" style="--dx:-80px;--dy:20px;--r:-70deg">
+          <path d="M108 364H156V414Q160 434 140 436H106Q96 436 98 422Q100 412 108 410Z" fill="#1d1d1f"/>
+          <rect x="104" y="356" width="56" height="15" rx="7" fill="#fff"/>
+        </g>
+        <!-- 5 ceinture -->
+        <g class="g" data-i="5" style="--dx:110px;--dy:0px;--r:20deg">
+          <rect x="68" y="258" width="184" height="22" rx="5" fill="#1d1d1f"/>
+          <rect x="145" y="253" width="30" height="32" rx="5" fill="none" stroke="#f2c14e" stroke-width="5"/>
+        </g>
+        <!-- 4 moufles -->
+        <g class="g" data-i="4" style="--dx:-60px;--dy:-90px;--r:-90deg">
+          <ellipse cx="72" cy="306" rx="17" ry="19" fill="var(--green)"/>
+          <ellipse cx="88" cy="298" rx="7" ry="10" fill="var(--green)"/>
+          <ellipse cx="248" cy="306" rx="17" ry="19" fill="var(--green)"/>
+          <ellipse cx="232" cy="298" rx="7" ry="10" fill="var(--green)"/>
+        </g>
+        <!-- 3 écharpe -->
+        <g class="g" data-i="3" style="--dx:110px;--dy:-80px;--r:45deg">
+          <rect x="194" y="168" width="20" height="66" rx="8" fill="#f2c14e" transform="rotate(10 204 170)"/>
+          <rect x="190" y="210" width="20" height="7" fill="#e0262f" transform="rotate(10 204 170)"/>
+          <rect x="120" y="156" width="80" height="26" rx="13" fill="#f2c14e"/>
+        </g>
+
+        <!-- 14 tête du Père Noël (s'envole pour la révélation) -->
+        <g class="g" data-i="14" style="--dx:120px;--dy:-120px;--r:50deg">
+          <circle cx="116" cy="120" r="9" fill="var(--skin2)"/>
+          <circle cx="204" cy="120" r="9" fill="var(--skin2)"/>
+          <circle cx="160" cy="116" r="44" fill="var(--skin)"/>
+          <ellipse cx="146" cy="88" rx="14" ry="7" fill="#fff" opacity=".35"/>
+          <ellipse cx="119" cy="104" rx="10" ry="17" fill="#fff"/>
+          <ellipse cx="201" cy="104" rx="10" ry="17" fill="#fff"/>
+          <path d="M138 100q8-6 16 0M166 100q8-6 16 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="146" cy="111" r="4.5" fill="#2a1d1a"/><circle cx="174" cy="111" r="4.5" fill="#2a1d1a"/>
+          <circle cx="147.5" cy="109.5" r="1.4" fill="#fff"/><circle cx="175.5" cy="109.5" r="1.4" fill="#fff"/>
+          <circle cx="133" cy="128" r="8" fill="#f19a9a" opacity=".7"/><circle cx="187" cy="128" r="8" fill="#f19a9a" opacity=".7"/>
+          <path d="M150 150Q160 158 170 150" stroke="#b5404a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- 13 barbe -->
+        <g class="g" data-i="13" style="--dx:-110px;--dy:40px;--r:-40deg">
+          <path d="M114 116Q108 172 132 200Q160 228 188 200Q212 172 206 116Q196 146 176 142Q160 152 144 142Q124 146 114 116Z" fill="#fff" stroke="#e7e0d4" stroke-width="2"/>
+          <g fill="#f1ece2"><circle cx="134" cy="180" r="6"/><circle cx="160" cy="200" r="6"/><circle cx="186" cy="180" r="6"/><circle cx="148" cy="166" r="4"/><circle cx="172" cy="166" r="4"/></g>
+          <path d="M152 152Q160 158 168 152" stroke="#b5404a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M160 135Q140 126 126 141Q146 148 160 139Q174 148 194 141Q180 126 160 135Z" fill="#fff" stroke="#e7e0d4" stroke-width="1.5"/>
+        </g>
+        <g class="g" data-i="14" style="--dx:120px;--dy:-120px;--r:50deg">
+          <circle cx="160" cy="125" r="8.5" fill="#e8746a"/>
+          <circle cx="157" cy="122" r="2.5" fill="#fff" opacity=".6"/>
+        </g>
+        <!-- 14 révélation -->
+        <g class="rv" data-i="14">
+          <clipPath id="romclip"><circle cx="160" cy="112" r="50"/></clipPath>
+          <circle cx="160" cy="112" r="54" fill="#f2c14e"/>
+          <image href="data:image/jpeg;base64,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" x="110" y="62" width="100" height="100" clip-path="url(#romclip)" preserveAspectRatio="xMidYMid slice"/>
+        </g>
+
+        <!-- 2 lunettes -->
+        <g class="g" data-i="2" style="--dx:-90px;--dy:-80px;--r:-60deg">
+          <circle cx="146" cy="111" r="11" fill="rgba(255,255,255,.18)" stroke="#d4a537" stroke-width="2.5"/>
+          <circle cx="174" cy="111" r="11" fill="rgba(255,255,255,.18)" stroke="#d4a537" stroke-width="2.5"/>
+          <path d="M157 110Q160 106 163 110" stroke="#d4a537" stroke-width="2.5" fill="none"/>
+        </g>
+        <!-- 1 bonnet -->
+        <g class="g" data-i="1" style="--dx:90px;--dy:-110px;--r:40deg">
+          <path d="M116 86C122 34 196 20 236 74L208 86Z" fill="var(--red)"/>
+          <path d="M150 50C180 40 212 50 230 70" stroke="var(--red2)" stroke-width="6" fill="none" opacity=".5"/>
+          <rect x="108" y="78" width="104" height="24" rx="12" fill="#fff"/>
+          <circle cx="238" cy="78" r="13" fill="#fff"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="panel">
+      <div class="score" id="score">
+        <span class="n" id="n">0</span><span class="of">/ 14</span>
+        <span class="lbl">vêtements tombés</span>
+      </div>
+      <div class="meter"><i id="bar"></i></div>
+      <p class="cap" id="cap">Chargement…</p>
+      <p class="next" id="next"></p>
+      <div class="stats">
+        <div class="stat yes"><b id="sYes">–</b><span>Oui</span><ul class="names" id="nYes"></ul></div>
+        <div class="stat bad"><b id="sMaybe">–</b><span>Peut-être</span><ul class="names" id="nMaybe"></ul></div>
+        <div class="stat bad"><b id="sNo">–</b><span>Non</span><ul class="names" id="nNo"></ul></div>
+        <div class="stat"><b id="sPend">–</b><span>En attente</span><ul class="names" id="nPend"></ul></div>
+      </div>
+      <p class="rules">Chaque <b>oui</b> lui enlève un vêtement. Chaque <b>non</b> ou <b>peut-être</b> le rhabille. Répondez à l'invitation dans votre agenda.</p>
+      <p class="rules">Les « en attente » sont officiellement requalifiés en MQL. Un SDR vous relance sous 48 h.</p>
+      <ol class="clothes" id="clothes"></ol>
+    </div>
+  </div>
+
+  <footer><span id="upd"></span><span>Actualisé automatiquement toutes les heures.</span><span>À la différence des budgets marketing en 2027, le caleçon reste.</span></footer>
+</div>
+
+<script id="rsvp" type="application/json">{"yes":["Gaëlle","Eugène","Peggy","Flora","Selma","Sophie"],"maybe":["Yannig","Alexis"],"no":[],"pending":["Guillaume","Adrien","Charlotte","Roy","Julie","Geoffrey","Ségolène","Timothée"],"updated":"2026-12-02T11:15:00+01:00"}</script>
+<script>
+{
+  const MAX = 14;
+  const CLOTHES = [
+    ['Bonnet', 'le bonnet', 'Le bonnet tombe. Le crâne prend l\'air.'],
+    ['Lunettes', 'les lunettes', 'Sans lunettes, il ne retrouve plus la liste des enfants sages.'],
+    ['Écharpe', 'l\'écharpe', 'L\'écharpe s\'envole. Ça commence à sentir le courant d\'air.'],
+    ['Moufles', 'les moufles', 'Bye bye les moufles.'],
+    ['Ceinture', 'la ceinture', 'La ceinture lâche, comme le budget events au premier comité de crise.'],
+    ['Botte gauche', 'la botte gauche', 'Une botte en moins. Il boite un peu.'],
+    ['Botte droite', 'la botte droite', 'Pieds dans la neige, version chaussettes.'],
+    ['Manteau', 'le manteau', 'Le manteau tombe. Taux de conversion du funnel : historique.'],
+    ['Pull moche', 'le pull moche', 'Le pull moche de Noël y passe. Personne ne le regrettera.'],
+    ['Pantalon', 'le pantalon', 'Le pantalon ! Plus de retour en arrière, c\'est signé sur 3 ans sans clause de sortie.'],
+    ['Chaussettes', 'les chaussettes', 'Même les chaussettes rayées. Il a froid aux orteils.'],
+    ['Maillot de corps', 'le maillot de corps', 'En caleçon à cœurs. Mais attendez, ce n\'est pas fini…'],
+    ['Barbe', 'sa barbe', 'La barbe tombe. Ce visage vous dit quelque chose ?'],
+    ['Identité secrète', 'son identité secrète', 'Démasqué : le Père Noël, c\'était Romain depuis le début. Rendez-vous le 15 !']
+  ];
+  const START = 'Emmitouflé de la tête aux pieds. Pour l\'instant.';
+  const $ = id => document.getElementById(id);
+  const layers = [...document.querySelectorAll('.g')];
+
+  $('clothes').innerHTML = CLOTHES.map((c, i) => `<li data-i="${i + 1}"><em>${i + 1}</em>${c[0]}</li>`).join('');
+
+  const cnt = v => Array.isArray(v) ? v.length : (+v || 0);
+  function names(id, v) {
+    const ul = $(id); ul.textContent = '';
+    (Array.isArray(v) ? v : []).forEach(n => { const li = document.createElement('li'); li.textContent = n; ul.appendChild(li); });
+  }
+  function render(s) {
+    const yes = cnt(s.yes), no = cnt(s.no), maybe = cnt(s.maybe), pend = cnt(s.pending);
+    names('nYes', s.yes); names('nMaybe', s.maybe); names('nNo', s.no); names('nPend', s.pending);
+    const score = Math.max(0, Math.min(MAX, yes - no - maybe));
+    layers.forEach(g => g.classList.toggle('off', +g.dataset.i <= score));
+    document.querySelectorAll('.rv').forEach(g => g.classList.toggle('on', +g.dataset.i <= score));
+    document.querySelectorAll('#clothes li').forEach(li => li.classList.toggle('gone', +li.dataset.i <= score));
+    $('n').textContent = score;
+    $('score').classList.toggle('final', score === MAX);
+    $('bar').style.width = (score / MAX * 100) + '%';
+    $('cap').textContent = score ? CLOTHES[score - 1][2] : START;
+    const raw = yes - no - maybe;
+    if (score === MAX) $('next').textContent = 'Il ne reste que le caleçon. Il est non négociable.';
+    else {
+      const need = raw < 0 ? 1 - raw : 1;
+      $('next').innerHTML = `Encore <b>${need} oui</b> et il perd <b>${CLOTHES[score][1]}</b>.`;
+    }
+    $('sYes').textContent = yes; $('sMaybe').textContent = maybe; $('sNo').textContent = no; $('sPend').textContent = pend;
+    if (s.updated) {
+      const d = new Date(s.updated);
+      $('upd').textContent = 'Mis à jour à ' + d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
+    }
+  }
+
+  const scoreOf = s => Math.max(0, Math.min(MAX, cnt(s.yes) - cnt(s.no) - cnt(s.maybe)));
+  let shown = null, lastKey = '';
+  function apply(s) {
+    const key = JSON.stringify([s.yes, s.maybe, s.no, s.pending]);
+    if (key === lastKey) { render(s); return; }
+    lastKey = key;
+    const now = scoreOf(s);
+    let prev = shown;
+    if (prev === null) { try { const v = localStorage.getItem('santaScore'); if (v !== null) prev = +v; } catch (e) {} }
+    try { localStorage.setItem('santaScore', now); } catch (e) {}
+    if (prev !== null && prev !== now && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const d = {...s, yes: prev + cnt(s.no) + cnt(s.maybe)};
+      render(d);
+      setTimeout(() => render(s), 900);
+    } else render(s);
+    shown = now;
+  }
+  let s0 = {yes: [], maybe: [], no: [], pending: []};
+  try { s0 = JSON.parse(document.getElementById('rsvp').textContent); } catch (e) {}
+  const refresh = () => fetch('data.json?t=' + Date.now(), {cache: 'no-store'})
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(apply)
+    .catch(() => { if (shown === null) apply(s0); });
+  refresh();
+  setInterval(refresh, 60000);
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const snow = $('snow');
+    snow.innerHTML = Array.from({length: 36}, () => {
+      const sz = 2 + Math.random() * 4;
+      return `<span style="left:${Math.random() * 100}%;width:${sz}px;height:${sz}px;animation-duration:${8 + Math.random() * 10}s;animation-delay:-${Math.random() * 18}s"></span>`;
+    }).join('');
+  }
+}
+</script>
+</body>
+</html>
