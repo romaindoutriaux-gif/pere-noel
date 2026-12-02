@@ -79,7 +79,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <div class="stage">
       <svg viewBox="0 0 320 450" role="img" aria-label="Le Père Noël, plus ou moins habillé selon les réponses">
         <defs>
-          <pattern id="hearts" width="26" height="24" patternUnits="userSpaceOnUse">
+          <pattern id="hearts" width="26" height="24" patternUnits="userSpaceOnUse" patternTransform="translate(82 284) scale(2.95)">
             <rect width="26" height="24" fill="#fff"/>
             <path d="M13 21.5 4.2 12.6A5.4 5.4 0 0 1 13 5.6a5.4 5.4 0 0 1 8.8 7Z" fill="#e0262f"/>
             <clipPath id="faceclip"><circle cx="13" cy="12.2" r="5.6"/></clipPath>
@@ -109,7 +109,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
         </g>
 
         <!-- Caleçon à cœurs (ne tombe jamais) -->
-        <path d="M84 282Q160 300 236 282L238 332Q210 340 168 338L160 324 152 338Q110 340 82 332Z" fill="url(#hearts)" stroke="#e6dccf" stroke-width="2"/>
+        <path id="boxers" d="M84 280Q160 298 236 280L241 356Q206 366 168 362L160 340 152 362Q114 366 79 356Z" fill="url(#hearts)" stroke="#e6dccf" stroke-width="2"/>
 
         <!-- 12 maillot de corps -->
         <g class="g" data-i="12" style="--dx:-80px;--dy:-40px;--r:-30deg">
@@ -285,6 +285,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     names('nYes', s.yes); names('nMaybe', s.maybe); names('nNo', s.no); names('nPend', s.pending);
     const score = Math.max(0, Math.min(MAX, yes - no - maybe));
     layers.forEach(g => g.classList.toggle('off', +g.dataset.i <= score));
+    $('boxers').style.visibility = score >= 10 ? 'visible' : 'hidden';
     document.querySelectorAll('.rv').forEach(g => g.classList.toggle('on', +g.dataset.i <= score));
     document.querySelectorAll('#clothes li').forEach(li => li.classList.toggle('gone', +li.dataset.i <= score));
     $('n').textContent = score;
