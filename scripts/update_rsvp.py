@@ -17,6 +17,7 @@ END = datetime(2026, 12, 15, 21, 0, tzinfo=ZoneInfo("Europe/Paris"))
 EXCLUDED = {"f14258decc4de1b4", "b6f99f1889ae442c"}  # Romain (perso et pro)
 # Prénoms connus, indexés par empreinte SHA-256 de l'e-mail (aucune adresse dans le dépôt).
 KNOWN = {
+    "605590f3049377ef": "Guillaume",
     "0ac7369cbe90fe7b": "Gaëlle",
     "1f61563fa9998ac7": "Guillaume",
     "3a7e561023fc12cf": "Adrien",
@@ -33,6 +34,10 @@ KNOWN = {
     "300aaf7bbf74813e": "Sophie",
     "4c653df87f5c03de": "Ségolène",
     "5d30af61def9006b": "Timothée",
+}
+# Réponses reçues hors Google Agenda (ex. réponse depuis une autre adresse), forcées à la main.
+OVERRIDES = {
+    "1f61563fa9998ac7": "yes",  # Guillaume a répondu oui depuis une autre adresse le 2/12
 }
 STATUS = {"ACCEPTED": "yes", "TENTATIVE": "maybe", "DECLINED": "no"}
 GENERIC = {"hello", "contact", "info", "advisory", "bonjour", "hi", "mail", "me"}
@@ -85,8 +90,11 @@ def main():
             continue
         p = dict(re.findall(r";([A-Z\-]+)=(\"[^\"]*\"|[^;]*)", params))
         cn = p.get("CN", "").strip('"')
-        status = STATUS.get(p.get("PARTSTAT", "").upper(), "pending")
-        lists[status].append(unicodedata.normalize("NFC", first_name(email, cn)))
+        status = OVERRIDES.get(key(email)) or STATUS.get(p.get("PARTSTAT", "").upper(), "pending")
+        name = unicodedata.normalize("NFC", first_name(email, cn))
+        if any(name in v for v in lists.values()):
+            continue  # même personne invitée sous deux adresses
+        lists[status].append(name)
 
     if not any(lists.values()):
         sys.exit("Aucun invité lu dans le flux iCal.")
