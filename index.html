@@ -246,7 +246,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     </div>
   </div>
 
-  <footer><span id="upd"></span><span>Actualisé en quasi direct, toutes les 5 min.</span><span>À la différence des budgets marketing en 2027, le caleçon reste.</span></footer>
+  <footer><span id="upd"></span><span>Actualisé en quasi direct, toutes les 2 min.</span><span>À la différence des budgets marketing en 2027, le caleçon reste.</span></footer>
 </div>
 
 <script id="rsvp" type="application/json">{"yes":["Gaëlle","Eugène","Peggy","Flora","Selma","Sophie"],"maybe":["Yannig","Alexis"],"no":[],"pending":["Guillaume","Adrien","Charlotte","Roy","Julie","Geoffrey","Ségolène","Timothée"],"updated":"2026-12-02T11:15:00+01:00"}</script>
@@ -301,7 +301,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     $('sYes').textContent = yes; $('sMaybe').textContent = maybe; $('sNo').textContent = no; $('sPend').textContent = pend;
     if (s.updated) {
       const d = new Date(s.updated);
-      $('upd').textContent = 'Mis à jour à ' + d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
+      const hm = x => x.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+      const day = x => x.toDateString() === new Date().toDateString() ? '' : x.toLocaleDateString('fr-FR', {weekday: 'long'}) + ' ';
+      $('upd').textContent = 'Dernière réponse reçue ' + day(d) + 'à ' + hm(d) + ' · vérifié à ' + hm(new Date());
     }
   }
 
