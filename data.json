@@ -14,7 +14,8 @@
     "Sophie",
     "Ségolène",
     "Marie",
-    "Alexandre"
+    "Alexandre",
+    "Thibaut"
   ],
   "maybe": [
     "Timothée",
@@ -22,8 +23,6 @@
     "Geoffrey"
   ],
   "no": [],
-  "pending": [
-    "Thibaut"
-  ],
-  "updated": "2026-12-03T11:47:09+01:00"
+  "pending": [],
+  "updated": "2026-12-03T11:51:18+01:00"
 }
