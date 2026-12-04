@@ -63,6 +63,16 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 #snow span{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(30px,105vh)}}
+#vid{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(6,22,17,.92);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+#vid.on{opacity:1;visibility:visible}
+#vid .box{width:min(960px,100%);display:grid;gap:12px}
+#vid h2{font:700 clamp(26px,4vw,40px)/1.1 Fredoka,sans-serif;margin:0;color:var(--gold);text-wrap:balance}
+#vid p{margin:0;color:var(--muted)}
+#vid video{width:100%;max-height:70vh;border-radius:16px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#vid .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+#vid .snd,#replay{background:var(--red);border-color:var(--red)}
+#replay{margin:0 0 20px}
+#replay[hidden],#vid .snd[hidden]{display:none}
 @media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0;max-height:62vh;width:auto}}
 @media (max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}ol.clothes{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.g,.meter i{transition:none}#snow{display:none}}
@@ -327,6 +337,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
           <clipPath id="romclip"><circle cx="160" cy="60" r="36"/></clipPath>
           <circle cx="160" cy="60" r="40" fill="#f2c14e" stroke="#24140f" stroke-width="2"/>
           <image href="data:image/jpeg;base64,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" x="124" y="24" width="72" height="72" clip-path="url(#romclip)" preserveAspectRatio="xMidYMid slice"/>
+          <image href="bojan-face.jpg" x="124" y="24" width="72" height="72" clip-path="url(#romclip)" preserveAspectRatio="xMidYMid slice"/>
         </g>
 
         <!-- 21 badge VIP -->
@@ -348,6 +359,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
       <div class="meter"><i id="bar"></i></div>
       <p class="cap" id="cap">Chargement…</p>
       <p class="next" id="next"></p>
+      <button id="replay" type="button" hidden>▶ Revoir la vidéo de Bojan</button>
       <div class="stats">
         <div class="stat yes"><b id="sYes">–</b><span>Oui</span><ul class="names" id="nYes"></ul></div>
         <div class="stat bad"><b id="sMaybe">–</b><span>Peut-être</span><ul class="names" id="nMaybe"></ul></div>
@@ -361,6 +373,18 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   </div>
 
   <footer><span id="upd"></span><span>Actualisé en quasi direct, toutes les 2 min.</span><span>À la différence des budgets marketing en 2027, le caleçon reste.</span></footer>
+</div>
+
+<div id="vid" role="dialog" aria-modal="true" aria-labelledby="vidT">
+  <div class="box">
+    <h2 id="vidT">Le Père Noël, c'était Bojan</h2>
+    <p>Notre idole marketing a tout perdu, même sa dignité. Il vous attend au chalet le 15 décembre.</p>
+    <video id="bv" src="bojan.mp4" poster="bojan-poster.jpg" controls playsinline preload="metadata"></video>
+    <div class="btns">
+      <button class="snd" id="snd" type="button" hidden>🔊 Activer le son</button>
+      <button id="vClose" type="button">Fermer</button>
+    </div>
+  </div>
 </div>
 
 <script id="rsvp" type="application/json">{"yes":["Gaëlle","Eugène","Peggy","Flora","Selma","Sophie"],"maybe":["Yannig","Alexis"],"no":[],"pending":["Guillaume","Adrien","Charlotte","Roy","Julie","Geoffrey","Ségolène","Timothée"],"updated":"2026-12-02T11:15:00+01:00"}</script>
@@ -381,7 +405,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     ['Chaussettes', 'les chaussettes', 'Même les chaussettes rayées. Les rennes exigent un calendrier des pompiers, édition Laponie.'],
     ['Marcel', 'le marcel', 'Le marcel saute. Six tablettes de chocolat, et aucune ne vient du calendrier de l\'Avent. Mais qui se cache sous cette barbe ?'],
     ['Barbe', 'sa barbe', 'La barbe tombe. Cette mâchoire carrée vous dit quelque chose ? Encore un oui et vous saurez.'],
-    ['Identité secrète', 'son identité secrète', 'Démasqué : le Père Noël, c\'était Romain depuis le début. Vous pensiez que c\'était fini ? Il lui reste dix choses à perdre.'],
+    ['Identité secrète', 'son identité secrète', 'Démasqué : le Père Noël, c\'était Bojan, notre idole marketing. Vous pensiez que c\'était fini ? Il lui reste dix choses à perdre.'],
     ['Montre connectée', 'la montre connectée', 'La montre connectée tombe. Elle affichait 0 pas et 180 de pouls. Le cardio s\'emballe, et pas seulement le sien.'],
     ['Grelots de Tonnerre', 'les grelots de Tonnerre', 'Tonnerre entre dans la danse et lâche ses grelots. Le Père Noël a lancé une tendance, les rennes suivent.'],
     ['Grelots d\'Éclair', 'les grelots d\'Éclair', 'Éclair suit. Plus un seul grelot pour couvrir les sifflets de la salle.'],
@@ -414,6 +438,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     document.querySelectorAll('#clothes li').forEach(li => li.classList.toggle('gone', +li.dataset.i <= score));
     $('n').textContent = score;
     $('score').classList.toggle('final', score === MAX);
+    $('replay').hidden = score !== MAX;
     $('bar').style.width = (score / MAX * 100) + '%';
     $('cap').textContent = score ? CLOTHES[score - 1][2] : START;
     const raw = yes - no - maybe;
@@ -448,8 +473,25 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
       render(d);
       setTimeout(() => render(s), 900);
     } else render(s);
+    if (now === MAX && shown !== MAX) setTimeout(openVid, prev !== null && prev !== now ? 2400 : 1400);
     shown = now;
   }
+  const vid = $('vid'), bv = $('bv'), snd = $('snd');
+  function openVid() {
+    vid.classList.add('on');
+    bv.currentTime = 0; bv.muted = false; snd.hidden = true;
+    const p = bv.play();
+    if (p && p.catch) p.catch(() => { bv.muted = true; snd.hidden = false; bv.play().catch(() => {}); });
+    $('vClose').focus();
+  }
+  function closeVid() { bv.pause(); vid.classList.remove('on'); $('replay').focus(); }
+  snd.addEventListener('click', () => { bv.muted = false; snd.hidden = true; bv.play().catch(() => {}); });
+  $('vClose').addEventListener('click', closeVid);
+  $('replay').addEventListener('click', openVid);
+  vid.addEventListener('click', e => { if (e.target === vid) closeVid(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && vid.classList.contains('on')) closeVid(); });
+  bv.addEventListener('volumechange', () => { if (!bv.muted) snd.hidden = true; });
+
   let s0 = {yes: [], maybe: [], no: [], pending: []};
   try { s0 = JSON.parse(document.getElementById('rsvp').textContent); } catch (e) {}
   // Lecture directe dans le dépôt GitHub (sans le cache de GitHub Pages), repli sur la copie du site.
