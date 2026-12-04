@@ -368,30 +368,30 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 {
   const MAX = 24;
   const CLOTHES = [
-    ['Bonnet', 'le bonnet', 'Le bonnet tombe. Derrière, Tonnerre et Éclair commencent à s\'huiler les bois.'],
-    ['Lunettes', 'les lunettes', 'Sans lunettes, il ne lit plus la liste des enfants sages. Ce regard-là, en revanche, ne lit pas : il signe.'],
+    ['Bonnet', 'le bonnet', 'Le bonnet tombe. Ce n\'est qu\'un échauffement : derrière, Tonnerre et Éclair commencent à s\'huiler les bois.'],
+    ['Lunettes', 'les lunettes', 'Sans lunettes, il ne lit plus la liste des enfants sages. Ce regard-là ne lit pas : il signe.'],
     ['Écharpe', 'l\'écharpe', 'L\'écharpe glisse au ralenti. Quelqu\'un a lancé un slow sur l\'enceinte du bureau.'],
-    ['Moufles', 'les moufles', 'Les moufles volent. Des mains capables de livrer 2 milliards de cadeaux en une nuit.'],
-    ['Ceinture', 'la ceinture', 'La ceinture lâche, comme le budget events au premier comité de crise.'],
-    ['Botte gauche', 'la botte gauche', 'Une botte en moins. Les rennes applaudissent avec les sabots.'],
-    ['Botte droite', 'la botte droite', 'Pieds nus dans la neige. Il n\'a pas froid : 4 % de masse grasse.'],
+    ['Moufles', 'les moufles', 'Les moufles volent. Des mains capables de livrer 2 milliards de cadeaux en une nuit. Imaginez la suite.'],
+    ['Ceinture', 'la ceinture', 'La ceinture lâche, comme le budget events au premier comité de crise. Le manteau ne tient plus qu\'à un fil.'],
+    ['Botte gauche', 'la botte gauche', 'Une botte en moins. Les rennes applaudissent avec les sabots et réclament l\'autre.'],
+    ['Botte droite', 'la botte droite', 'Pieds nus dans la neige. Il n\'a pas froid : 4 % de masse grasse. Et ce manteau commence à le gêner.'],
     ['Manteau', 'le manteau', 'Le manteau tombe. Les épaules ne passaient plus dans la cheminée de toute façon. Taux de conversion du funnel : historique.'],
     ['Pull moche', 'le pull moche', 'Le pull moche y passe. Le pull était moche. Le reste, beaucoup moins.'],
     ['Pantalon', 'le pantalon', 'Le pantalon ! Plus de retour en arrière, c\'est signé sur 3 ans sans clause de sortie.'],
     ['Chaussettes', 'les chaussettes', 'Même les chaussettes rayées. Les rennes exigent un calendrier des pompiers, édition Laponie.'],
-    ['Marcel', 'le marcel', 'Le marcel saute. Six tablettes de chocolat, et aucune ne vient du calendrier de l\'Avent.'],
-    ['Barbe', 'sa barbe', 'La barbe tombe. Cette mâchoire carrée vous dit quelque chose ?'],
-    ['Identité secrète', 'son identité secrète', 'Démasqué : le Père Noël, c\'était Romain depuis le début. Rendez-vous le 15 !'],
-    ['Montre connectée', 'la montre connectée', 'La montre connectée tombe. Elle affichait 0 pas et 4 000 kcal de bredele. Plus aucune preuve.'],
-    ['Grelots de Tonnerre', 'les grelots de Tonnerre', 'Le Père Noël n\'a plus grand-chose à donner : les rennes prennent le relais. Tonnerre lâche ses grelots.'],
+    ['Marcel', 'le marcel', 'Le marcel saute. Six tablettes de chocolat, et aucune ne vient du calendrier de l\'Avent. Mais qui se cache sous cette barbe ?'],
+    ['Barbe', 'sa barbe', 'La barbe tombe. Cette mâchoire carrée vous dit quelque chose ? Encore un oui et vous saurez.'],
+    ['Identité secrète', 'son identité secrète', 'Démasqué : le Père Noël, c\'était Romain depuis le début. Vous pensiez que c\'était fini ? Il lui reste dix choses à perdre.'],
+    ['Montre connectée', 'la montre connectée', 'La montre connectée tombe. Elle affichait 0 pas et 180 de pouls. Le cardio s\'emballe, et pas seulement le sien.'],
+    ['Grelots de Tonnerre', 'les grelots de Tonnerre', 'Tonnerre entre dans la danse et lâche ses grelots. Le Père Noël a lancé une tendance, les rennes suivent.'],
     ['Grelots d\'Éclair', 'les grelots d\'Éclair', 'Éclair suit. Plus un seul grelot pour couvrir les sifflets de la salle.'],
-    ['Nœud pap\'', 'le nœud pap\'', 'Le nœud pap\' s\'envole. Il était là pour respecter le dress code « business casual ». Raté.'],
-    ['Poignets éponge', 'les poignets éponge', 'Les poignets éponge tombent. Ils n\'ont jamais vu une goutte de sueur : 100 % brand awareness.'],
+    ['Nœud pap\'', 'le nœud pap\'', 'Le nœud pap\' s\'envole. Fini le « business casual », on passe en « casual » tout court.'],
+    ['Poignets éponge', 'les poignets éponge', 'Les poignets éponge tombent. Il transpire enfin, et ce n\'est pas à cause du sport.'],
     ['Ray-Ban des rennes', 'les Ray-Ban des rennes', 'Les rennes tombent les Ray-Ban. Regard caméra. Le photographe demande une rallonge budgétaire.'],
-    ['Badge VIP', 'le badge VIP', 'Plus de badge VIP. Le videur hésite, puis le laisse entrer : c\'est sa soirée.'],
-    ['Chaîne en or', 'la chaîne en or', 'La chaîne en or tombe. Du plaqué, évidemment : le budget 2027 n\'est pas encore validé.'],
-    ['Nez rouges', 'les nez rouges des rennes', 'Les nez rouges sautent : des faux. Rudolph n\'a jamais fait partie de l\'équipe, c\'était du personal branding.'],
-    ['Sa dignité', 'sa dignité', 'Il a perdu sa dignité. Le caleçon, lui, tient bon. Rendez-vous le 15, tenue correcte exigée (pour vous).']
+    ['Badge VIP', 'le badge VIP', 'Plus de badge VIP. Le videur hésite, puis le laisse entrer : c\'est sa soirée. Il ne lui reste presque plus rien.'],
+    ['Chaîne en or', 'la chaîne en or', 'La chaîne en or tombe. Du plaqué, évidemment : le budget 2027 n\'est pas encore validé. Avant-dernier verrou.'],
+    ['Nez rouges', 'les nez rouges des rennes', 'Les nez rouges sautent : des faux, Rudolph n\'a jamais fait partie de l\'équipe. Une seule chose le retient encore…'],
+    ['Sa dignité', 'sa dignité', 'Il a perdu sa dignité. Les rennes avaient perdu la leur depuis longtemps.']
   ];
   const START = 'Emmitouflé de la tête aux pieds. Mais ces épaules sous le manteau, c\'est suspect. Et ses rennes ont déjà tombé le haut.';
   const $ = id => document.getElementById(id);
@@ -417,10 +417,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     $('bar').style.width = (score / MAX * 100) + '%';
     $('cap').textContent = score ? CLOTHES[score - 1][2] : START;
     const raw = yes - no - maybe;
-    if (score === MAX) $('next').textContent = 'Il ne reste que le caleçon. Il est non négociable. Les rennes, eux, ont négocié.';
+    if (score === MAX) $('next').textContent = 'Il ne reste que le caleçon, non négociable. Le reste du spectacle, c\'est le 15, en vrai.';
     else {
       const need = raw < 0 ? 1 - raw : 1;
-      $('next').innerHTML = `Encore <b>${need} oui</b> et il perd <b>${CLOTHES[score][1]}</b>.`;
+      const left = MAX - score;
+      const tease = left === 1 ? ' Dernier rempart avant le caleçon.' : left <= 4 ? ` Plus que ${left} avant le grand final.` : score >= 13 ? ` Et il en reste ${left - 1} après.` : '';
+      $('next').innerHTML = `Encore <b>${need} oui</b> et il perd <b>${CLOTHES[score][1]}</b>.${tease}`;
     }
     $('sYes').textContent = yes; $('sMaybe').textContent = maybe; $('sNo').textContent = no; $('sPend').textContent = pend;
     if (s.updated) {
